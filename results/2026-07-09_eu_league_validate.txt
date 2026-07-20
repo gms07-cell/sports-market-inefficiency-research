@@ -1,0 +1,61 @@
+EU FOOTBALL VALIDATION — real timestamped Betfair | flat £10 | 2% comm
+================================================================================================
+
+MATCH COVERAGE:
+  N1 Eredivisie      matched 1890 markets  (FD fixtures since 2019: 2068)
+  P1 Primeira Liga   matched 1790 markets  (FD fixtures since 2019: 2142)
+  D1 Bundesliga      matched 1931 markets  (FD fixtures since 2019: 2142)
+  F1 Ligue 1         matched 2161 markets  (FD fixtures since 2019: 2337)
+  B1 Jupiler Pro     matched 1750 markets  (FD fixtures since 2019: 2077)
+
+A) EDGE BY SIDE × CHECKPOINT (threshold 1.02):
+  League          Side                T-24h            T-12h
+  Eredivisie      LayHome    -6.1%/72  S-0.04  -14.7%/108 S-0.10
+  Eredivisie      LayDraw    +7.7%/67  S0.04  +21.2%/58  S0.13
+  Eredivisie      LayAway    +7.2%/66  S0.04   +2.9%/112 S0.02
+
+  Primeira Liga   LayHome   +32.4%/136 S0.29  +13.4%/123 S0.11
+  Primeira Liga   LayDraw    +8.4%/64  S0.06  -11.8%/69  S-0.07
+  Primeira Liga   LayAway   +30.5%/126 S0.24  +14.0%/166 S0.10
+
+  Bundesliga      LayHome   -36.5%/41  S-0.21  -17.1%/53  S-0.08
+  Bundesliga      LayDraw   +12.5%/22  S0.08   -9.3%/36  S-0.05
+  Bundesliga      LayAway   +45.6%/49  S0.37  +12.1%/61  S0.08
+
+  Ligue 1         LayHome   +25.2%/91  S0.22   -3.6%/105 S-0.03
+  Ligue 1         LayDraw   +25.1%/74  S0.16   +7.4%/107 S0.04
+  Ligue 1         LayAway   -28.5%/65  S-0.14   +2.4%/121 S0.02
+
+  Jupiler Pro     LayHome   +15.8%/122 S0.12   -3.8%/105 S-0.03
+  Jupiler Pro     LayDraw   +35.4%/89  S0.25  -17.5%/61  S-0.10
+  Jupiler Pro     LayAway   +11.8%/100 S0.08   -9.1%/129 S-0.06
+
+B) THRESHOLD SWEEP at T-12h:
+  League          Side         thr 1.03     thr 1.02    thr 1.015     thr 1.01
+  Eredivisie      LayHome -13.4%/60  -14.7%/108 -15.5%/132 -15.8%/158 
+  Eredivisie      LayDraw +17.3%/36  +21.2%/58  +19.2%/76  +20.3%/111 
+  Eredivisie      LayAway -11.7%/77   +2.9%/112  -1.1%/133  +0.9%/164 
+
+  Primeira Liga   LayHome +26.1%/92  +13.4%/123 +11.9%/155 +12.7%/183 
+  Primeira Liga   LayDraw  -9.7%/39  -11.8%/69  -16.7%/89   -9.4%/108 
+  Primeira Liga   LayAway +17.6%/127 +14.0%/166 +14.3%/189 +13.9%/218 
+
+  Bundesliga      LayHome +12.9%/34  -17.1%/53  -21.1%/71  -20.3%/104 
+  Bundesliga      LayDraw             · -9.3%/36   -1.7%/50   +9.9%/70  
+  Bundesliga      LayAway  +9.6%/39  +12.1%/61  +11.0%/84  +10.4%/111 
+
+  Ligue 1         LayHome -21.3%/71   -3.6%/105  -3.3%/150  +6.8%/181 
+  Ligue 1         LayDraw  +9.5%/64   +7.4%/107  +9.5%/145 +15.7%/195 
+  Ligue 1         LayAway  +9.6%/77   +2.4%/121  -3.8%/159  +2.5%/191 
+
+  Jupiler Pro     LayHome  +3.7%/73   -3.8%/105  -5.5%/132  -2.8%/152 
+  Jupiler Pro     LayDraw +11.5%/31  -17.5%/61   -7.8%/85   -6.1%/98  
+  Jupiler Pro     LayAway -16.5%/98   -9.1%/129  -7.8%/153  -4.4%/181 
+
+C) WALK-FORWARD (pick side on 2019-2022 by Sharpe, test blind 2023-2025 | T-12h thr 1.01):
+  League          Chosen     IS yield  OOS yield  OOS n  OOS Sharpe
+  Eredivisie      LayDraw      +23.5%     +16.0%     47       0.101
+  Primeira Liga   LayHome      +25.3%     -28.2%     43      -0.207
+  Bundesliga      LayAway       +5.6%     +21.7%     33       0.164
+  Ligue 1         LayHome      +19.1%      -9.8%     77      -0.070
+  Jupiler Pro     LayAway       -3.0%      -7.7%     55      -0.053

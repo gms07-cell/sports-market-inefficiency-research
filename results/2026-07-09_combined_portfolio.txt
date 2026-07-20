@@ -1,0 +1,19 @@
+Loading football events (this rebuilds the fixture dataset)...
+  football bets 2022-2024: 581
+  tennis bets 2022-2024:   1257
+
+COMBINED PORTFOLIO — football + tennis | one shared bank | 2022-2024
+Football: 5 leagues, honest T-12h, thr 1.03 | Tennis: dog 2.0-3.0, T-8h, thr 1.02
+============================================================================================
+  Strategy              Bets   Yield  AnnSharpe  MaxDD(Kelly)   KellyEnd   FlatP&L
+  ----------------------------------------------------------------------------------------
+  Football alone         581   +9.7%       0.94        -26.2% £   3,114 £    562
+  Tennis alone          1257   +8.8%       1.57        -41.9% £  23,202 £  1,100
+  COMBINED              1838   +9.0%       1.80        -48.6% £  36,122 £  1,663
+
+  Monthly-P&L correlation (football vs tennis): +0.014
+  (31 overlapping months — near-zero/negative = good diversification)
+
+  Bet-weighted avg standalone AnnSharpe: 1.37
+  Combined AnnSharpe:                    1.80
+  Diversification gain: +0.43 Sharpe

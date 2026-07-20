@@ -1,0 +1,23 @@
+TENNIS WALK-FORWARD STATS — LAY UNDERDOG odds 2.0-3.0 | T-8h | thr 1.02 | 2% comm
+Real timestamped Betfair 2022-2024 x Pinnacle | flat £10 & ¹⁄₃-Kelly (£2,000)
+================================================================================================
+
+  Period          Bets   Yield   Win%  AvgOdds  Sh/bet  AnnSh   FlatP&L  KellyEnd   MaxDD
+  ------------------------------------------------------------------------------------------
+  2022             402   +7.4%    61%     2.41   0.064   1.28 £    296 £  3,780  -42.7%
+  2023             393  +10.7%    63%     2.40   0.094   1.86 £    421 £  4,497  -21.2%
+  2024             462   +8.3%    61%     2.38   0.073   1.57 £    384 £  5,460  -29.6%
+  ------------------------------------------------------------------------------------------
+  ALL 3 YEARS     1257   +8.8%    62%     2.40   0.076   2.71 £  1,100 £ 23,202  -42.7%
+
+  WALK-FORWARD (band fixed at 2.0-3.0):
+    In-sample 2022-23 : yield +9.0%  n=795  ann Sharpe 2.21
+    Out-of-sample 2024: yield +8.3%  n=462  ann Sharpe 1.57
+    → OOS holds in-sample level: YES
+
+  By tour (all 3 years):
+    ATP: yield +5.0%  n=711  win 60%  ann Sharpe 1.16
+    WTA: yield +13.7%  n=546  win 64%  ann Sharpe 2.80
+
+  Half-year consistency:
+    quarters positive: 12/12

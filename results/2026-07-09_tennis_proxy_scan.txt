@@ -1,0 +1,24 @@
+Loaded 30233 tennis matches ({'WTA': 15829, 'ATP': 14404})
+Date range via files: 2019-2025 | Series tiers: ['ATP250', 'ATP500', 'Grand Slam', 'Masters 1000', 'Masters Cup']
+
+TENNIS PROXY SCAN — flat £10 lay | PS/B365 > 1.02 | Avg entry | 2% comm
+Reconstructed favourite/underdog by Pinnacle odds (no result leak)
+====================================================================================
+  Segment                           Lay FAVOURITE       Lay UNDERDOG
+  --------------------------------------------------------------------------------
+  ATP (all tiers)                +5.5%/7259 S0.08  +10.6%/9128 S0.07
+  WTA (all tiers)                +5.7%/7679 S0.08  +11.2%/9599 S0.08
+
+  ATP / ATP250                   +5.5%/3277 S0.08   +8.7%/3750 S0.07
+  ATP / ATP500                   +6.0%/1089 S0.09  +16.9%/1349 S0.11
+  ATP / Grand Slam               +4.7%/1176 S0.07  +19.0%/2004 S0.11
+  ATP / Masters 1000             +5.2%/1665 S0.07   +1.8%/1969 S0.01
+  ATP / Masters Cup             +20.8%/52   S0.29   -8.9%/56   S-0.07
+
+
+
+=== FAVOURITE-LONGSHOT-BIAS DIAGNOSTIC (lay-underdog by underdog odds) ===
+ATP:  odds 1-2 +0.1%/580 | 2-3 +3.5%/4316 | 3-5 +11.1%/2553 | 5-10 +25.2%/1287 | 10+ +52.5%/392
+WTA:  odds 1-2 +0.8%/727 | 2-3 +5.3%/4678 | 3-5  +9.6%/2630 | 5-10 +29.1%/1309 | 10+ +72.4%/255
+=> Edge is monotonic in odds = classic favourite-longshot bias (bookie-margin artifact,
+   largely disappears on the exchange). Defensible part is moderate odds (2-3), small but real.

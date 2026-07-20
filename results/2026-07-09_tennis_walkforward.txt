@@ -1,0 +1,27 @@
+Matched rows: 11558 | by year: {2022: 3588, 2023: 3705, 2024: 4254, 2025: 11}
+
+PER-YEAR YIELD by candidate band (lay underdog, T-8h, thr 1.02, flat £10):
+  Band                     2022            2023            2024
+  dog 1.5-2.0      +6.9%/74   +31.6%/76    +6.4%/92  
+  dog 2.0-3.0      +7.4%/402  +10.7%/393   +8.3%/462 
+  dog 3.0-5.0     +10.3%/210  -11.7%/215  +14.3%/237 
+  dog 2.0-5.0      +8.4%/612   +2.8%/608  +10.3%/699 
+  dog 2.0-4.0      +7.6%/557   -3.0%/552   +8.4%/627 
+  dog 2.5-4.5     +15.2%/341   -3.6%/342   +7.4%/359 
+
+WALK-FORWARD — select band on [2022, 2023] (by per-bet Sharpe), test blind on 2024:
+  In-sample ([2022, 2023]):
+    dog 1.5-2.0    yield  +19.4%  n=150  Sharpe/bet 0.210
+    dog 2.0-3.0    yield   +9.0%  n=795  Sharpe/bet 0.079
+    dog 3.0-5.0    yield   -0.8%  n=425  Sharpe/bet -0.005
+    dog 2.0-5.0    yield   +5.6%  n=1220 Sharpe/bet 0.042
+    dog 2.0-4.0    yield   +2.3%  n=1109 Sharpe/bet 0.018
+    dog 2.5-4.5    yield   +5.8%  n=683  Sharpe/bet 0.040
+  -> chosen band: dog 1.5-2.0
+
+  OUT-OF-SAMPLE (2024), band dog 1.5-2.0:
+    yield +6.4%  n=92  win 51%  per-bet Sharpe 0.068  ann Sharpe 0.65
+    verdict: HOLDS ✅
+
+  Reverse (select on 2024, test on [2022, 2023]):
+    chosen dog 3.0-5.0 -> [2022, 2023]: yield -0.8%  n=425  ann Sharpe -0.11

@@ -1,0 +1,49 @@
+Building dataset for all 14 leagues @ checkpoint 2h...
+Total matched fixtures with a draw price: 31557
+By league: {'E3': 3146, 'E2': 3130, 'E1': 2790, 'SP2': 2765, 'I2': 2376, 'I1': 2364, 'SP1': 2268, 'E0': 2087, 'T1': 2003, 'F1': 1974, 'D1': 1761, 'N1': 1701, 'P1': 1616, 'B1': 1576}
+
+Draw frequency (fit on matches before 2023-07-01):
+  E0 Premier League       23.1%
+  E1 Championship         26.5%
+  E2 League 1             25.5%
+  E3 League 2             28.6%
+  SP1 La Liga              27.6%
+  SP2 La Liga 2            31.5%
+  I1 Serie A              25.4%
+  I2 Serie B              31.1%
+  T1 Süper Lig            25.6%
+  N1 Eredivisie           22.9%
+  P1 Primeira Liga        24.8%
+  D1 Bundesliga           24.3%
+  F1 Ligue 1              25.9%
+  B1 Jupiler Pro League   22.8%
+
+Walk-forward test span: 2.92 years
+
+====================================================================================================
+DRAWFADE — ALL LEAGUES — walk-forward, checkpoint 2h, threshold 1.06
+====================================================================================================
+  League                  Bets   Yield  Win%  Sharpe AnnSharpe   Verdict
+  ----------------------------------------------------------------------------------------------
+  Premier League           411  -2.65% 72.7% -0.0161     -0.19   CUT
+  Championship             328  +5.38% 72.6%  0.0357      0.38   watch
+  League 1                 796 +11.90% 75.1%  0.0794      1.31   KEEP
+  League 2                 104  +2.88% 70.2%  0.0197      0.12   watch
+  La Liga                  317  -5.50% 67.5% -0.0368     -0.38   CUT
+  La Liga 2                 99  +2.36% 66.7%  0.0175      0.10   watch
+  Serie A                  533  -5.91% 68.5% -0.0385     -0.52   CUT
+  Serie B                  102 -31.65% 55.9% -0.2168     -1.28   CUT
+  Süper Lig                363  -2.78% 70.8% -0.0177     -0.20   CUT
+  Eredivisie               333 -10.64% 70.9% -0.0626     -0.67   CUT
+  Primeira Liga            263  -8.08% 68.4% -0.0516     -0.49   CUT
+  Bundesliga               254  -7.80% 70.9% -0.0472     -0.44   CUT
+  Ligue 1                  211  +8.50% 73.9%  0.0563      0.48   watch
+  Jupiler Pro League       399 -18.82% 68.2% -0.1098     -1.28   CUT
+
+====================================================================================================
+SUMMARY — leagues worth deploying live (yield>0, annualized Sharpe>0.5)
+====================================================================================================
+  E2 League 1             yield +11.90%  n=796    ann Sharpe 1.31
+
+Combined across KEEP leagues:
+  n=796  yield +11.90%  win 75.1%  ann Sharpe 1.31

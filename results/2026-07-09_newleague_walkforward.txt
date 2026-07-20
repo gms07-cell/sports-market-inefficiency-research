@@ -1,0 +1,18 @@
+WALK-FORWARD — high-liquidity leagues | T-12h | thr 1.01 | flat £10 | 2% comm
+Select side on 2019-2022 (by Sharpe), evaluate blind on 2023-2025
+================================================================================================
+
+IN-SAMPLE selection (2019-2022):
+  League                    LayHome           LayDraw           LayAway   -> chosen
+  Championship    +15.3%/122S0.13  +7.8%/82 S0.05 -14.6%/129S-0.09   -> LayHome
+  Serie A          +9.5%/134S0.08 +26.5%/104S0.17  +2.5%/100S0.01   -> LayDraw
+  La Liga         +20.8%/96 S0.19  -6.7%/101S-0.04 +13.1%/128S0.10   -> LayHome
+
+OUT-OF-SAMPLE evaluation (2023-2025, blind):
+  League         Chosen side    Yield   Bets  Sharpe
+  ----------------------------------------------------
+  Championship   LayHome       +4.9%     27    0.05
+  Serie A        LayDraw      -14.7%     68   -0.08
+  La Liga        LayHome       +1.8%     78    0.01
+  ----------------------------------------------------
+  COMBINED                     -4.2%    173   -0.03

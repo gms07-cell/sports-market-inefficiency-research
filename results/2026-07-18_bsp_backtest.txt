@@ -1,0 +1,90 @@
+############################################################
+# WARNING — DO NOT TRUST (2026-07-19 review):
+# This script predates the 2026-07-09 lookahead correction.
+# Its 'BF Open' entries use the stale bf_open price (3-4 days
+# old) = the exact bug documented in the writeup. Numbers like
+# +46.9% yield / £177M bank are lookahead artifacts.
+# Honest BSP-adjacent answer already exists: edge decays to
+# dead by T-8h (edge_decay_analysis), so BSP/kickoff entry was
+# already ruled out honestly. Superseded by honest_backtest.py.
+############################################################
+BSP BACKTEST — Pinnacle vs B365 / Betfair open
+¹⁄₃ Kelly | De-vigged Pinnacle probs | Threshold 1.01
+===================================================================================================================
+
+── SP2 La Liga 2 Away LAY (BF open coverage: 94%, close coverage: 94%) ──
+  Scenario                           Bets       ROI   Sharpe    MaxDD    Yrs✅   AvgEntry
+  ------------------------------------------------------------------------------
+  AvgA  | sig=B365                   2129     +9.0%    1.601   -39.6%       6      3.708
+  BF Open  | sig=B365                 769    +24.5%    0.643   -17.8%       5      4.457
+  BF Close | sig=B365                 654     +5.1%    0.228   -40.1%       4      4.334
+  BF Open  | sig=BFOpen               621    +26.8%    0.591   -17.8%       6      4.457
+  BF Open  | sig=BOTH                 487    +28.9%    0.462   -20.2%       5      4.457
+
+── T1 Süper Lig Away LAY (BF open coverage: 89%, close coverage: 89%) ──
+  Scenario                           Bets       ROI   Sharpe    MaxDD    Yrs✅   AvgEntry
+  ------------------------------------------------------------------------------
+  AvgA  | sig=B365                   1646     +8.6%    1.892   -22.4%       7      3.820
+  BF Open  | sig=B365                 591    +39.4%    0.825   -24.9%       7      4.375
+  BF Close | sig=B365                 523     +0.4%    0.335   -45.4%       4      4.585
+  BF Open  | sig=BFOpen               441    +35.3%    0.972   -24.1%       7      4.375
+  BF Open  | sig=BOTH                 356    +50.9%    0.952   -24.1%       7      4.375
+
+── I2 Serie B Home LAY (BF open coverage: 99%, close coverage: 99%) ──
+  Scenario                           Bets       ROI   Sharpe    MaxDD    Yrs✅   AvgEntry
+  ------------------------------------------------------------------------------
+  AvgA  | sig=B365                   1962    +11.4%    1.713   -31.6%       6      2.382
+  BF Open  | sig=B365                 973    +35.2%    1.056   -34.6%       6      2.543
+  BF Close | sig=B365                 828     -1.8%    0.290   -45.6%       3      2.594
+  BF Open  | sig=BFOpen               549    +47.2%    1.576   -31.7%       6      2.543
+  BF Open  | sig=BOTH                 498    +50.6%    1.561   -33.4%       5      2.543
+
+── E2 League 1 Draw LAY (BF open coverage: 94%, close coverage: 94%) ──
+  Scenario                           Bets       ROI   Sharpe    MaxDD    Yrs✅   AvgEntry
+  ------------------------------------------------------------------------------
+  AvgA  | sig=B365                   1705    +15.0%    1.391   -27.7%       7      3.555
+  BF Open  | sig=B365                 774    +30.0%    1.315   -20.9%       6      4.947
+  BF Close | sig=B365                 646    +17.4%    0.934   -19.0%       6      3.831
+  BF Open  | sig=BFOpen               676    +15.9%    0.873   -25.0%       5      4.947
+  BF Open  | sig=BOTH                 442    +31.6%    1.027   -21.4%       5      4.947
+
+── E3 League 2 Away LAY (BF open coverage: 93%, close coverage: 93%) ──
+  Scenario                           Bets       ROI   Sharpe    MaxDD    Yrs✅   AvgEntry
+  ------------------------------------------------------------------------------
+  AvgA  | sig=B365                   1797    +10.9%    1.428   -31.1%       7      3.356
+  BF Open  | sig=B365                 744    +33.4%    1.057   -34.3%       6      3.660
+  BF Close | sig=B365                 613     +5.7%    0.716   -35.3%       5      3.779
+  BF Open  | sig=BFOpen               663    +54.0%    0.653   -40.0%       5      3.660
+  BF Open  | sig=BOTH                 432    +39.9%    1.023   -35.3%       6      3.660
+
+
+==============================================================================================================
+BEST SIGNAL PER LEAGUE — BF Open entry  (¹⁄₃ Kelly)
+SP2→BFOpen  T1→BOTH  I2→BFOpen  E2→B365  E3→BOTH
+==============================================================================================================
+  League+Side                 Bets       ROI   Sharpe    MaxDD    Yrs✅    FinalBank
+  ------------------------------------------------------------------------------
+  SP2 Away LAY [BFOpen]        621    +26.8%    0.591   -17.8%       6  £    9,343
+  T1 Away LAY [BOTH  ]         356    +50.9%    0.952   -24.1%       7  £   37,143
+  I2 Home LAY [BFOpen]         549    +47.2%    1.576   -31.7%       6  £   66,613
+  E2 Draw LAY [B365  ]         774    +30.0%    1.315   -20.9%       6  £    7,807
+  E3 Away LAY [BOTH  ]         432    +39.9%    1.023   -35.3%       6  £   15,524
+
+
+========================================================================================================================
+YEAR-BY-YEAR BANK RETURNS — BEST SIGNAL PER LEAGUE  (¹⁄₃ Kelly)
+  Each league: independent bank from £2,000.  Combined: single shared bank from £2,000.
+  SP2→BFOpen  T1→BOTH  I2→BFOpen  E2→B365  E3→BOTH
+  % = change in bank value that calendar year (compound, not yield)
+========================================================================================================================
+  League+Side                     2019      2020      2021      2022      2023      2024      2025     Final Bank
+  -------------------------------------------------------------------------------------------------------------------
+  SP2 Away LAY [BFOpen]             -4%❌      +7%✅     +46%✅     +13%✅     +33%✅     +60%✅     +39%✅  £    9,343
+  T1 Away LAY [BOTH]               +10%✅      +3%✅     +49%✅      +5%✅     +84%✅     +19%✅    +380%✅  £   37,143
+  I2 Home LAY [BFOpen]             -12%❌      +3%✅     +52%✅     +39%✅     +73%✅    +510%✅     +66%✅  £   66,613
+  E2 Draw LAY [B365]                +0%✅     +15%✅      +1%✅      -8%❌     +23%✅    +117%✅     +37%✅  £    7,807
+  E3 Away LAY [BOTH]                +8%✅     -32%❌     +73%✅      +7%✅     +69%✅    +106%✅     +63%✅  £   15,524
+  -------------------------------------------------------------------------------------------------------------------
+  COMBINED (shared bank)            +1%✅     -11%❌    +476%✅     +63%✅    +781%✅   +5123%✅   +2367%✅  £177,451,744
+
+  Combined overall — Bets: 2783  Yield: +46.9%  Sharpe: 2.415  MaxDD: -44.4%  Profitable years: 6/7

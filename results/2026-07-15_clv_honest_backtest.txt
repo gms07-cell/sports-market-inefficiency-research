@@ -1,0 +1,50 @@
+Building dataset (all 14 leagues, model predictions + real Betfair prices)...
+Matched fixtures: 30244
+By league: {'SP2': 2765, 'E3': 2692, 'E2': 2643, 'E1': 2418, 'I2': 2376, 'I1': 2364, 'SP1': 2268, 'E0': 2087, 'T1': 2003, 'F1': 1974, 'D1': 1761, 'N1': 1701, 'P1': 1616, 'B1': 1576}
+
+PoissonModel fitted on matches before 2023-07-01: 618 team-league pairs
+
+Walk-forward test span: 2.92 years
+
+========================================================================================================
+CHECKPOINT 6h — threshold 0.04 — WITHOUT vs WITH closing-line filter
+========================================================================================================
+  WITHOUT CLV filter: n=7766  yield  -4.20%  win 35.3%  ann Sharpe -1.40
+  WITH CLV filter:    n=3668  yield  +0.84%  win 39.0%  ann Sharpe 0.19
+
+========================================================================================================
+CHECKPOINT 2h — threshold 0.04 — WITHOUT vs WITH closing-line filter
+========================================================================================================
+  WITHOUT CLV filter: n=7731  yield  -3.97%  win 35.4%  ann Sharpe -1.31
+  WITH CLV filter:    n=3650  yield  -0.01%  win 39.0%  ann Sharpe -0.00
+
+========================================================================================================
+CHECKPOINT 1h — threshold 0.04 — WITHOUT vs WITH closing-line filter
+========================================================================================================
+  WITHOUT CLV filter: n=7712  yield  -4.02%  win 35.4%  ann Sharpe -1.33
+  WITH CLV filter:    n=3642  yield  -0.89%  win 39.0%  ann Sharpe -0.21
+
+========================================================================================================
+PER-LEAGUE — checkpoint 2h, no CLV filter (live-representative)
+========================================================================================================
+  League                  Bets   Yield  Win%  Sharpe AnnSharpe   Verdict
+  --------------------------------------------------------------------------------------------------
+  Premier League           642 -15.00% 29.9% -0.0962     -1.43   CUT
+  Championship             347  -6.68% 32.3% -0.0452     -0.49   CUT
+  League 1                 663  +4.32% 35.3%  0.0264      0.40   watch
+  League 2                 613  -0.18% 31.8% -0.0011     -0.02   CUT
+  La Liga                  646  +1.35% 45.7%  0.0102      0.15   watch
+  La Liga 2                746  +6.59% 38.9%  0.0437      0.70   KEEP
+  Serie A                  678 -13.81% 33.2% -0.0957     -1.46   CUT
+  Serie B                  696  -7.97% 33.3% -0.0554     -0.86   CUT
+  Süper Lig                619  -2.47% 35.2% -0.0128     -0.19   CUT
+  Eredivisie               465 -11.35% 34.0% -0.0703     -0.89   CUT
+  Primeira Liga            281  -6.81% 36.3% -0.0435     -0.43   CUT
+  Bundesliga               481  -7.45% 35.3% -0.0480     -0.62   CUT
+  Ligue 1                  403  +4.34% 35.2%  0.0264      0.31   watch
+  Jupiler Pro League       451  -4.09% 37.3% -0.0281     -0.35   CUT
+
+========================================================================================================
+SUMMARY — leagues worth deploying live
+========================================================================================================
+  SP2 La Liga 2            yield  +6.59%  n=746    ann Sharpe 0.70

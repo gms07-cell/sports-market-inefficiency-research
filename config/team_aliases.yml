@@ -1,0 +1,460 @@
+# Team name aliases for fixture matching
+# Format: canonical_name (as it appears in football-data.co.uk):
+#   - variant1 (as it might appear in Betfair event names)
+#   - variant2
+
+Sheffield Wednesday:
+  - Sheff Wed
+  - Sheffield Wed
+  - Sheffield Weds
+
+Nottingham Forest:
+  - Nott'm Forest
+  - Notts Forest
+
+Notts County:
+  - Notts Co
+
+Port Vale:
+  - Port vale
+
+Fleetwood Town:
+  - Fleetwood
+
+Burton Albion:
+  - Burton
+
+Peterborough United:
+  - Peterborough Utd
+  - Peterborough
+  - Peterboro
+
+Cheltenham Town:
+  - Cheltenham
+
+Wycombe Wanderers:
+  - Wycombe
+
+Shrewsbury Town:
+  - Shrewsbury
+
+Colchester United:
+  - Colchester
+
+Crawley Town:
+  - Crawley
+
+Swindon Town:
+  - Swindon
+
+Exeter City:
+  - Exeter
+
+Newport County:
+  - Newport
+
+Salford City:
+  - Salford
+
+Stevenage:
+  - Stevenage FC
+
+Leyton Orient:
+  - Leyton Orient
+
+Bradford City:
+  - Bradford
+
+Doncaster Rovers:
+  - Doncaster
+
+Grimsby Town:
+  - Grimsby
+
+Tranmere Rovers:
+  - Tranmere
+
+Wigan Athletic:
+  - Wigan
+
+Bury:
+  - Bury FC
+
+Bolton Wanderers:
+  - Bolton
+
+Blackpool:
+  - Blackpool FC
+
+AFC Wimbledon:
+  - Wimbledon
+
+MK Dons:
+  - Milton Keynes Dons
+  - MK Dons
+
+Bristol Rovers:
+  - Bristol Rvs
+
+Oxford United:
+  - Oxford
+  - Oxford Utd
+
+Cambridge United:
+  - Cambridge
+  - Cambridge Utd
+
+Morecambe:
+  - Morecambe FC
+
+Harrogate:
+  - Harrogate Town
+
+Sutton United:
+  - Sutton
+
+# Spanish Segunda
+Mirandes:
+  - Mirandés
+  - CD Mirandés
+
+Racing Santander:
+  - Racing Club
+  - Racing de Santander
+  - Santander
+
+Malaga:
+  - Málaga
+  - Malaga CF
+
+Almeria:
+  - Almería
+  - UD Almería
+
+Cadiz:
+  - Cádiz
+  - Cadiz CF
+
+Leganes:
+  - Leganés
+  - CD Leganés
+
+Alcorcon:
+  - Alcorcón
+  - AD Alcorcón
+
+Ponferradina:
+  - SD Ponferradina
+
+Huesca:
+  - SD Huesca
+
+Castellon:
+  - Castellón
+  - CD Castellon
+
+Rayo Vallecano:
+  - Rayo
+  - Vallecano
+
+Las Palmas:
+  - UD Las Palmas
+
+Tenerife:
+  - CD Tenerife
+
+Sporting Gijon:
+  - Sporting Gijón
+  - Real Sporting
+  - Sp Gijon
+
+Cartagena:
+  - FC Cartagena
+
+Deportivo La Coruna:
+  - La Coruna
+  - Deportivo
+  - RC Deportivo
+
+Ferrol:
+  - Racing de Ferrol
+
+Ibiza:
+  - Ibiza Eivissa
+  - UD Ibiza
+  - SD Ibiza
+
+Logrones:
+  - UD Logrones
+  - Logrones CF
+
+Gijon:
+  - Sporting Gijón
+  - Sporting Gijon
+
+# Turkish Süper Lig
+Besiktas:
+  - Beşiktaş
+  - Besiktas JK
+
+Fenerbahce:
+  - Fenerbahçe
+  - Fenerbahce SK
+
+Galatasaray:
+  - Galatasaray SK
+
+Trabzonspor:
+  - Trabzonspor AS
+
+Basaksehir:
+  - Başakşehir
+  - Istanbul Basaksehir
+  - İstanbul Başakşehir FK
+  - Istanbul Bsk
+  - Buyuksehyr
+
+Sivasspor:
+  - Demir Grup Sivasspor
+
+Kayserispor:
+  - Kayserispor AS
+
+Antalyaspor:
+  - FTA Antalyaspor
+
+Alanyaspor:
+  - Fraport TAV Alanyaspor
+  - Alanya
+
+Goztepe:
+  - Göztepe
+  - Goztepe SK
+  - Goztep
+
+Konyaspor:
+  - Atiker Konyaspor
+
+Yeni Malatyaspor:
+  - BtcTurk Yeni Malatyaspor
+  - Malatyaspor
+
+Kasimpasa:
+  - Kasımpaşa
+  - Kasimpasa SK
+
+Rizespor:
+  - Çaykur Rizespor
+
+Erzurumspor:
+  - BB Erzurumspor
+  - Büyükşehir Belediye Erzurumspor
+
+Denizlispor:
+  - Yukatel Denizlispor
+
+Ankaragücü:
+  - Ankaragucu
+  - MKE Ankaragucu
+
+Hatayspor:
+  - Atakaş Hatayspor
+
+Giresunspor:
+  - Giresunspor FK
+
+Adana Demirspor:
+  - Adana Demir
+  - Yukatel Adana Demirspor
+  - Ad. Demirspor
+
+Gaziantep:
+  - Gaziantep FK
+  - Gaziantepspor
+
+Umraniyespor:
+  - Ümraniyespor
+
+Istanbulspor:
+  - İstanbulspor
+
+Pendikspor:
+  - Pendik
+
+Karagumruk:
+  - Fatih Karagumruk Istanbul
+  - Fatih Karagumruk
+  - Karagumruk SK
+
+Bodrumspor:
+  - Bodrum Belediyesi
+  - Bodrum BB
+  - Bodrum FK
+  - B B Bodrumspor
+  - Bodrum Belediyesi Bodrumspor
+
+# Italian Serie B
+Spezia:
+  - Spezia Calcio
+
+Lecce:
+  - US Lecce
+
+Salernitana:
+  - US Salernitana
+
+Monza:
+  - AC Monza
+
+Benevento:
+  - Benevento Calcio
+
+Ascoli:
+  - Ascoli Calcio
+
+Reggiana:
+  - AC Reggiana
+
+Ternana:
+  - Ternana Calcio
+
+Cosenza:
+  - Cosenza Calcio
+
+Brescia:
+  - Brescia Calcio
+
+Bari:
+  - SSC Bari
+
+Parma:
+  - Parma Calcio
+
+Pisa:
+  - AC Pisa
+
+Palermo:
+  - US Palermo
+
+Reggina:
+  - Reggina Calcio
+
+Venezia:
+  - Venezia FC
+
+Frosinone:
+  - Frosinone Calcio
+
+Cittadella:
+  - AS Cittadella
+
+Empoli:
+  - Empoli FC
+
+Chievo:
+  - Chievo Verona
+  - AC ChievoVerona
+
+Spal:
+  - SPAL
+  - SPAL 2013
+
+Cremonese:
+  - US Cremonese
+
+Perugia:
+  - AC Perugia
+
+Vicenza:
+  - LR Vicenza
+  - FC Vicenza
+
+Pordenone:
+  - Pordenone Calcio
+
+Entella:
+  - Virtus Entella
+
+Pescara:
+  - Delfino Pescara
+
+Crotone:
+  - FC Crotone
+
+Sudtirol:
+  - FC Sudtirol
+  - FC Südtirol
+
+Modena:
+  - Modena FC
+
+Como:
+  - Como 1907
+
+Cagliari:
+  - Cagliari Calcio
+
+Genoa:
+  - Genoa CFC
+
+# (Ternana and Ascoli already defined above — duplicates removed)
+
+# ── La Liga (SP1) top-flight — football-data → Betfair names ──
+Athletic Bilbao:
+  - Ath Bilbao
+  - Athletic Club
+
+Atletico Madrid:
+  - Ath Madrid
+  - Atl Madrid
+  - Atletico de Madrid
+
+Espanyol:
+  - Espanol
+
+Celta Vigo:
+  - Celta
+
+Real Sociedad:
+  - Sociedad
+
+Real Betis:
+  - Betis
+
+Rayo Vallecano:
+  - Vallecano
+
+Real Valladolid:
+  - Valladolid
+
+# ── EU expansion: Netherlands (N1) ──
+PSV:
+  - PSV Eindhoven
+Fortuna Sittard:
+  - For Sittard
+NEC Nijmegen:
+  - Nijmegen
+PEC Zwolle:
+  - Zwolle
+ADO Den Haag:
+  - Den Haag
+# ── Portugal (P1) ──
+Sporting Lisbon:
+  - Sp Lisbon
+Braga:
+  - Sp Braga
+# ── Germany (D1) ──
+Eintracht Frankfurt:
+  - Ein Frankfurt
+Mgladbach:
+  - M'gladbach
+# ── France (F1) ──
+Paris St-G:
+  - Paris SG
+# ── Belgium (B1) ──
+Sint Truiden:
+  - St Truiden
+Zulte-Waregem:
+  - Waregem
+Union St Gilloise:
+  - St. Gilloise

@@ -1,0 +1,19 @@
+Joining O/U to matched Match Odds price paths (via eventId)...
+Joined fixtures: 613 (unique events: 613)
+Move-pairs (fixture x consecutive-checkpoint-triple): 2771
+
+======================================================================
+LEAD-LAG TEST — correlation of Match-Odds move with O/U move
+======================================================================
+  corr(MO move, O/U CONCURRENT move):  +0.0334
+  corr(MO move, O/U NEXT-interval move): +0.0012
+
+  -> Markets move TOGETHER (concurrent), no exploitable lag.
+
+  By interval position:
+    12h->8h->6h          n=443   concurrent r=-0.007  lag r=-0.091
+    24h->12h->8h         n=270   concurrent r=-0.012  lag r=+0.110
+    2h->1h->30m          n=546   concurrent r=+0.072  lag r=-0.071
+    4h->2h->1h           n=527   concurrent r=+0.032  lag r=+0.034
+    6h->4h->2h           n=507   concurrent r=+0.014  lag r=+0.033
+    8h->6h->4h           n=478   concurrent r=+0.127  lag r=+0.045

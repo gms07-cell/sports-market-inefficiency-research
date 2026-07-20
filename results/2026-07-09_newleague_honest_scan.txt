@@ -1,0 +1,27 @@
+MATCH COVERAGE (new leagues):
+  E0   Premier League   matched 2298 / 6080 FD fixtures (38%)
+  E1   Championship     matched 3122 / 8820 FD fixtures (35%)
+  I1   Serie A          matched 2598 / 6080 FD fixtures (43%)
+  SP1  La Liga          matched 1929 / 6080 FD fixtures (32%)
+
+HONEST SCAN — real timestamped Betfair | flat £10 | threshold 1.03 | 2% comm
+Testing all 3 lay sides; +0t = raw LTP, +2t = +2 ticks (realistic)
+====================================================================================================
+  League           Side      24h +0t    24h +2t    12h +0t    12h +2t     8h +0t     8h +2t
+  ------------------------------------------------------------------------------------------------
+  Premier League   LayH            ·          · -24.8%/39           ·  -6.2%/62           ·
+  Premier League   LayD            ·          ·          ·          · -21.6%/61           ·
+  Premier League   LayA            ·          · -21.1%/50           · -30.2%/112 -28.6%/51 
+
+  Championship     LayH   +22.6%/58           · +33.6%/48           · -17.7%/57           ·
+  Championship     LayD            ·          ·          ·          ·          ·          ·
+  Championship     LayA   +18.0%/58           · +15.7%/63           ·  -9.5%/87   -8.2%/32 
+
+  Serie A          LayH    +4.5%/58  +16.2%/30   +3.3%/70   +3.4%/32  -10.5%/107 -27.5%/56 
+  Serie A          LayD    +4.0%/32           · +25.6%/54           · -12.6%/99           ·
+  Serie A          LayA   -17.8%/39           ·  +6.1%/63           · +16.4%/130 -17.6%/61 
+
+  La Liga          LayH   -18.0%/33           ·  +5.4%/44           ·  +0.7%/86   +6.9%/44 
+  La Liga          LayD            ·          ·  -7.1%/33           ·  +4.5%/57           ·
+  La Liga          LayA   +37.8%/45           · +32.3%/63           ·  -4.1%/104  -6.1%/43 
+
