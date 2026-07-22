@@ -17,7 +17,7 @@ import glob
 import numpy as np
 import pandas as pd
 
-BASE = "/Users/george/Desktop/quant_betting"
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 COMMISSION = 0.02
 CP_KEYS = ["24h", "12h"]
 EU_LEAGUES = ["N1", "P1", "D1", "F1", "B1"]

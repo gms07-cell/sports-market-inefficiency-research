@@ -33,7 +33,7 @@ except ImportError:
     FUZZY_ENGINE = "difflib"
 
 # ── Paths ─────────────────────────────────────────────────────────────────────
-BASE_DIR     = "/Users/george/Desktop/quant_betting"
+BASE_DIR     = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 BSP_CSV      = os.path.join(BASE_DIR, "data/betfair_bsp.csv")
 CACHE_DIR    = os.path.join(BASE_DIR, "data/cache")
 MATCH_DIR    = os.path.join(BASE_DIR, "data/matching")

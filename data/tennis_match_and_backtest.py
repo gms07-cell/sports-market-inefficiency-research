@@ -20,7 +20,7 @@ import unicodedata
 import numpy as np
 import pandas as pd
 
-BASE = "/Users/george/Desktop/quant_betting"
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TL_CSV = os.path.join(BASE, "data/tennis/tennis_betfair_timeline.csv")
 COMMISSION = 0.02
 # tennis markets open ~8h before start (median), so the liquid/lookahead-free

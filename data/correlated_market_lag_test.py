@@ -17,7 +17,7 @@ import os
 import numpy as np
 import pandas as pd
 
-BASE = "/Users/george/Desktop/quant_betting"
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CP_ORDER = ["24h", "12h", "8h", "6h", "4h", "2h", "1h", "30m"]  # coarse -> fine
 
 

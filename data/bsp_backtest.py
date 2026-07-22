@@ -23,7 +23,7 @@ MIN_STAKE          = 2.0
 START_BANK         = 2_000.0
 KELLY_FRACTION     = 1/3
 THRESHOLD          = 1.01
-MERGED_DIR         = "/Users/george/Desktop/quant_betting/data/cache_with_bsp"
+MERGED_DIR         = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data/cache_with_bsp")
 
 combos = [
     ("SP2", "A", "PSA", "PSH", "PSD", "B365A", "bf_open_away", "bf_close_away"),

@@ -15,7 +15,7 @@ import sys
 import numpy as np
 import pandas as pd
 
-BASE = "/Users/george/Desktop/quant_betting"
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(BASE, "data"))
 import newleague_honest_scan as nl   # noqa: E402
 

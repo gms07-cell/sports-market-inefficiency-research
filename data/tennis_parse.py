@@ -17,7 +17,7 @@ from multiprocessing import Pool
 
 import pandas as pd
 
-BASE = "/Users/george/Desktop/quant_betting"
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TENNIS_DIRS = [os.path.join(BASE, "Tennis Jan 2024-2025"),
                os.path.join(BASE, "Tennis2022-2023"),
                os.path.join(BASE, "Tennis 2019-2021")]

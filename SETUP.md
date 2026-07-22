@@ -26,7 +26,7 @@
 Requires Python 3.11 or 3.12.
 
 ```bash
-cd /Users/george/Desktop/quant_betting
+cd sports-market-inefficiency-research   # or wherever you cloned this repo
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt

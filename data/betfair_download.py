@@ -28,7 +28,7 @@ import requests
 
 APP_KEY  = os.environ["BETFAIR_APP_KEY"]
 BASE_URL = "https://historicdata.betfair.com/api"
-OUT_DIR  = Path("/Users/george/Desktop/quant_betting/data/betfair_raw")
+OUT_DIR  = Path(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data/betfair_raw"))
 
 # Competitions we want (must match names returned by GetMyData)
 TARGET_KEYWORDS = [

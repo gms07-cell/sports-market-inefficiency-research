@@ -110,7 +110,7 @@ Note: I2 Serie B is a **Home LAY** — the signal structure is identical but fir
 ## 7. Data Source
 
 **Source:** football-data.co.uk CSV files  
-**Location:** `/Users/george/Desktop/quant_betting/data/cache/{season}_{league}.csv`
+**Location:** `data/cache/{season}_{league}.csv`
 
 **Column availability:**
 

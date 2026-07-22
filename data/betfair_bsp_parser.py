@@ -19,7 +19,7 @@ WHAT TO DOWNLOAD from historicdata.betfair.com
 6. Seasons: 2019-20 through 2024-25
 7. Download — saves as a large .tar or .zip
 
-Extract to: /Users/george/Desktop/quant_betting/BASIC/
+Extract to: BASIC/ (relative to the project root)
 Expected structure: BASIC/{year}/{month}/{day}/{eventId}/{marketId}.bz2
 
 HOW BSP RELATES TO OUR STRATEGY
@@ -230,7 +230,7 @@ if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO,
                         format="%(asctime)s %(levelname)s %(message)s")
 
-    PROJ = "/Users/george/Desktop/quant_betting"
+    PROJ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     BSP_CSV = os.path.join(PROJ, "data/betfair_bsp.csv")
     # Original BASIC folder + any football expansion folders (exclude tennis / PRO)
     RAW_DIRS = [os.path.join(PROJ, "BASIC")]

@@ -25,7 +25,7 @@ import glob
 import numpy as np
 import pandas as pd
 
-BASE = "/Users/george/Desktop/quant_betting"
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 COMMISSION = 0.02
 CLV_EDGE_THRESHOLD = 0.04
 CP_KEYS = ["24h", "12h", "6h", "2h", "1h"]

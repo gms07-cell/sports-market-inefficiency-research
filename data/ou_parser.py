@@ -18,7 +18,7 @@ from multiprocessing import Pool
 
 import pandas as pd
 
-BASE = "/Users/george/Desktop/quant_betting"
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CHECKPOINTS = [24, 12, 8, 6, 4, 2, 1, 0.5]
 CP_KEYS = ["24h", "12h", "8h", "6h", "4h", "2h", "1h", "30m"]
 

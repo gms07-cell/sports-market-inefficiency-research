@@ -16,7 +16,7 @@ import glob
 import numpy as np
 import pandas as pd
 
-BASE = "/Users/george/Desktop/quant_betting"
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TIMELINE_CSV = os.path.join(BASE, "data/basic_ltp_timeline.csv")
 MATCHES_CSV  = os.path.join(BASE, "data/matching/football_to_betfair_matches.csv")
 

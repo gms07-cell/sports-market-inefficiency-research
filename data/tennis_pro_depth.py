@@ -16,7 +16,7 @@ from datetime import timedelta
 import numpy as np
 import pandas as pd
 
-BASE = "/Users/george/Desktop/quant_betting"
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PRO_DIR = os.path.join(BASE, "Pro Tennis Apr 2016")
 
 CHECKPOINTS = [8, 4, 2, 1, 0.5, 10/60]      # hours before start

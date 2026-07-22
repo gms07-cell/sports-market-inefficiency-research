@@ -11,7 +11,7 @@ the moment the Betfair data lands. Pinnacle side (football-data cache) already p
 ## Steps when Betfair data is downloaded (folder named `Football*`)
 
 ```bash
-cd /Users/george/Desktop/quant_betting
+cd sports-market-inefficiency-research   # or wherever you cloned this repo
 
 # 1. Re-parse Betfair market metadata (adds NL/PT/DE/FR/BE markets to betfair_bsp.csv)
 python3 data/betfair_bsp_parser.py --reparse

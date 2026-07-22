@@ -24,7 +24,7 @@ import os
 import numpy as np
 import pandas as pd
 
-BASE = "/Users/george/Desktop/quant_betting/data/tennis"
+BASE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data/tennis")
 COMMISSION = 0.02
 THRESHOLD  = 1.02
 

@@ -27,7 +27,7 @@ from datetime import datetime, timezone, timedelta
 import numpy as np
 import pandas as pd
 
-BASE_DIR = "/Users/george/Desktop/quant_betting"
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PRO_DIR  = os.path.join(BASE_DIR, "PRO")
 IDX_CSV  = os.path.join(BASE_DIR, "data/pro_market_index.csv")
 OUT_CSV  = os.path.join(BASE_DIR, "results/2026-07-08_pro_depth_snapshots.csv")
