@@ -1,7 +1,7 @@
 """
 Tennis backtest broken down BY TOURNAMENT / TIER, year on year.
 ================================================================
-Validated config: lay underdog, Betfair price in [2.0,3.0), entry T-8h,
+Fixed band: lay underdog, Betfair price in [2.0,3.0), entry T-8h,
 threshold 1.02, flat £10, 2% commission. Same method as tennis_wf_stats.py,
 sliced by Tournament and by Series/Tier instead of aggregated.
 
@@ -46,6 +46,8 @@ def bets(df):
     for _, r in df.iterrows():
         psw, psl = to_f(r["PSW"]), to_f(r["PSL"])
         if np.isnan(psw) or np.isnan(psl):
+            continue
+        if psw == psl:
             continue
         w_is_fav = psw < psl
         dog_won = not w_is_fav

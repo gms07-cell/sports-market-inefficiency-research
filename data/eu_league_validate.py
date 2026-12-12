@@ -2,13 +2,13 @@
 EU football expansion — validate N1/P1/D1/F1/B1 on real timestamped Betfair.
 ============================================================================
 Runs AFTER: (1) fixture_matcher.py (9+5 leagues), (2) basic_time_parse.py.
-Same honest, lookahead-free method as the 5 validated leagues:
+Exploratory checks on historical prices:
 
   A) per league × per lay side (H/D/A) × checkpoint (T-24h/12h) — where is the edge?
   B) threshold sweep (1.03/1.02/1.015/1.01) at T-12h — does it hold as we loosen?
-  C) walk-forward — pick side on 2019-2022, test blind on 2023-2025 (the decider)
+  C) walk-forward — pick side on 2019-2022, compare on 2023-2025
 
-Football markets open early (T-24h+), so T-12h is the lookahead-free checkpoint.
+The availability time of each Pinnacle quote needs separate verification.
 Flat £10, 2% commission, raw LTP.
 """
 
@@ -70,8 +70,8 @@ def build(div, outcome, matches, tl_idx):
             continue
         if not (psco > 1 and pso1 > 1 and pso2 > 1): continue
         ftr = r.get("FTR")
-        if not isinstance(ftr, str): continue
-        row = {"date": r["date"], "ftr": ftr, "outcome": outcome,
+        if ftr not in ("H", "D", "A"): continue
+        row = {"kickoff_ms": tlr.get("kickoff_ms"), "date": r["date"], "ftr": ftr, "outcome": outcome,
                "psco": psco, "pso1": pso1, "pso2": pso2}
         for k in CP_KEYS:
             row[f"ltp_{k}"] = prices.get(k)

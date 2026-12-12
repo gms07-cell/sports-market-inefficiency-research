@@ -62,7 +62,7 @@ def parse_file(args):
                 if kickoff_ms is None and md.get("marketTime"):
                     kickoff_ms = pd.Timestamp(md["marketTime"]).timestamp() * 1000
                     cp_ms = [kickoff_ms - h * 3600e3 for h in CHECKPOINTS]
-                if md.get("inPlay") or md.get("status") == "SUSPENDED":
+                if md.get("inPlay") or md.get("status") == "CLOSED":
                     in_play = True
 
             # snapshot checkpoints crossed by this message time
@@ -86,7 +86,7 @@ def parse_file(args):
     if kickoff_ms is None or first_ltp_pt is None or not last_ltp:
         return None
 
-    # any checkpoints not crossed (market data started later): leave empty
+    # any checkpoints not crossed before the stream ends: leave empty
     close_prices = {r: p for r, (q, p) in last_ltp.items()}
 
     row = {
@@ -104,7 +104,7 @@ def parse_file(args):
 
 
 if __name__ == "__main__":
-    mm = pd.read_csv(MATCHES_CSV, low_memory=False)
+    mm = pd.read_csv(MATCHES_CSV, dtype={"betfair_market_id": str}, low_memory=False)
     needed = set(mm["betfair_market_id"].astype(str))
     print(f"Matched markets needed: {len(needed)}")
 
@@ -136,6 +136,8 @@ if __name__ == "__main__":
             if r:
                 results.append(r)
 
+    if not results:
+        raise SystemExit("No markets parsed. Check your input directories.")
     df = pd.DataFrame(results)
     df.to_csv(OUT_CSV, index=False)
     print(f"Saved {len(df)} markets → {OUT_CSV}")

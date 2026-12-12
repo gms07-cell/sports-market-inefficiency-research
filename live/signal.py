@@ -15,6 +15,7 @@ Formulas (must match research):
 from __future__ import annotations
 from dataclasses import dataclass
 from typing import Optional
+from math import isfinite
 
 # ── Strategy constants (from validated backtest) ──────────────────────────────
 BETFAIR_COMMISSION = 0.02     # user confirmed 2% discount rate available
@@ -83,7 +84,7 @@ def evaluate_tennis_underdog(
     stake_cap: Optional[float] = None,
 ) -> TennisResult:
     """
-    Validated tennis strategy: LAY the underdog (higher Pinnacle price) when its
+    Tennis paper strategy: LAY the underdog (higher Pinnacle price) when its
     Betfair lay price sits in [odds_lo, odds_hi) and Pinnacle prices it even
     longer than Betfair (ps_dog / lay_price > threshold). 2-way de-vig.
 
@@ -91,13 +92,17 @@ def evaluate_tennis_underdog(
     lay_price: Betfair price we'd actually take on the underdog (spread-adjusted
                by caller = the real best-lay offer). Anchor to CURRENT Pinnacle.
     """
+    if not (isfinite(ps_fav) and isfinite(ps_dog) and 1 < ps_fav < ps_dog):
+        return TennisResult(False, "no distinct underdog", dog_name, 0, 0, 0, 0, 0, 0)
     p = (1 / ps_dog) / ((1 / ps_dog) + (1 / ps_fav))   # de-vig: prob underdog wins
 
     def _reject(reason, ratio=0.0, fkl=0.0):
         return TennisResult(False, reason, dog_name, lay_price or 0.0, p, ratio, fkl, 0.0, 0.0)
 
-    if lay_price is None or lay_price <= 1.0:
+    if lay_price is None or not isfinite(lay_price) or lay_price <= 1.0:
         return _reject("no lay price available")
+    if not all(isfinite(v) and v >= 0 for v in (lay_size_available, bank, already_filled_liability)):
+        return _reject("invalid liquidity, bank or existing exposure")
     if not (odds_lo <= lay_price < odds_hi):
         return _reject(f"lay price {lay_price} outside band [{odds_lo},{odds_hi})")
     ratio = ps_dog / lay_price
@@ -163,14 +168,18 @@ def evaluate(
 
     Anchoring rule: `pinnacle` MUST be the current live price, not a frozen opener.
     """
+    if not all(isfinite(v) and v > 1 for v in (pinnacle.home, pinnacle.draw, pinnacle.away)):
+        return SignalResult(False, "invalid reference price", outcome, 0, 0, 0, 0, 0, 0, 0, 0)
     p = pinnacle.prob(outcome)
 
     def _reject(reason: str, ratio: float = 0.0, fkl: float = 0.0) -> SignalResult:
         return SignalResult(False, reason, outcome, lay_price or 0.0, p, ratio,
                             fkl, 0.0, 0.0, 0.0, 0.0)
 
-    if lay_price is None or lay_price <= 1.0:
+    if lay_price is None or not isfinite(lay_price) or lay_price <= 1.0:
         return _reject("no lay price available")
+    if not all(isfinite(v) and v >= 0 for v in (lay_size_available, bank, already_filled_liability)):
+        return _reject("invalid liquidity, bank or existing exposure")
 
     # divergence measure: raw Pinnacle price of the outcome / price we'd lay at
     ratio = getattr(pinnacle, outcome_attr(outcome)) / lay_price

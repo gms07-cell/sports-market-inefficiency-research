@@ -1,16 +1,8 @@
-"""
-HONEST BACKTEST — timestamped entry prices, no lookahead
-========================================================
-Entry and signal use the actual last-traded price at T-24h / T-12h / T-8h
-before kickoff (from basic_ltp_timeline.csv, real timestamps).
+"""Explore football signals at different pre-match checkpoints.
 
-From T-12h onward the Betfair price is strictly fresher than football-data's
-Pinnacle snapshot (collected ~1-2 days pre-match), so no lookahead is possible.
-T-24h is borderline (flagged in output). T-8h is fully safe but lower-edge.
-
-Signal:  PSopen / (ltp_cp + spread) > 1.01   — signal and entry at same price
-Sizing:  ¹⁄₃ Kelly, settlement-aware (sized off previous day's settled bank)
-Costs:   2% commission | spreads of +0/+1/+2 ticks | stake caps
+The BASIC stream supplies last-traded prices. Quote availability, entry
+liquidity and the time of each bookmaker observation are unverified.
+Sizing uses a daily settlement approximation.
 """
 
 import os
@@ -32,12 +24,12 @@ YEARS      = list(range(2019, 2027))
 
 def build_px():
     """Fixture-level dataset: PS odds, FTR, lay-runner price at each checkpoint."""
-    tl = pd.read_csv(os.path.join(BASE, "data/basic_ltp_timeline.csv"), low_memory=False)
+    tl = pd.read_csv(os.path.join(BASE, "data/basic_ltp_timeline.csv"), dtype={"market_id": str}, low_memory=False)
     tl["market_id"] = tl["market_id"].astype(str)
     tl_idx = tl.set_index("market_id").to_dict("index")
 
     mm = pd.read_csv(os.path.join(BASE, "data/matching/football_to_betfair_matches.csv"),
-                     low_memory=False)
+                     dtype={"betfair_market_id": str}, low_memory=False)
     mm["betfair_market_id"] = mm["betfair_market_id"].astype(str)
     mm["date"] = pd.to_datetime(mm["date"], errors="coerce")
 
@@ -58,8 +50,8 @@ def build_px():
                 continue
             if not (psco > 1 and pso1 > 1 and pso2 > 1): continue
             ftr = r.get("FTR")
-            if not isinstance(ftr, str): continue
-            row = {"league": lg, "outcome": outcome, "ftr": ftr, "date": r["date"],
+            if ftr not in ("H", "D", "A"): continue
+            row = {"kickoff_ms": tlr.get("kickoff_ms"), "league": lg, "outcome": outcome, "ftr": ftr, "date": r["date"],
                    "psco": psco, "pso1": pso1, "pso2": pso2}
             for k in CP_KEYS:
                 row[f"ltp_{k}"] = prices.get(k)
@@ -80,7 +72,8 @@ def collect(px, cp, n_ticks):
         p  = (1/r["psco"]) / ov
         fkl = (1-p) - (p*(L-1)) / (1-COMMISSION)
         if fkl <= 0: continue
-        events.append({"date": r["date"], "fkl": fkl, "L": L,
+        events.append({"kickoff": pd.to_datetime(r["kickoff_ms"], unit="ms", utc=True),
+                       "date": r["date"], "fkl": fkl, "L": L,
                        "won": (r["ftr"] != r["outcome"]),
                        "league": r["league"]})
     return events
@@ -91,13 +84,13 @@ if __name__ == "__main__":
     print(f"Fixture dataset: {len(px)} rows, "
           f"{px['date'].min().date()} → {px['date'].max().date()}")
 
-    print(f"\nHONEST BACKTEST — signal & entry at timestamped LTP | ¹⁄₃ Kelly settlement-aware | 2% comm")
-    print(f"T-24h borderline lookahead-safe; T-12h and T-8h fully safe")
+    print(f"\nAssumed fills at last trade | ¹⁄₃ Kelly settlement-aware | 2% comm")
+    print(f"Pinnacle timestamps require independent checks at all horizons")
 
     # ── A) Main grid: checkpoint × spread × sizing ───────────────────────────
     for cp, cp_note in [("24h", "borderline — Pinnacle snapshot may post-date price"),
-                        ("12h", "lookahead-free"),
-                        ("8h",  "lookahead-free")]:
+                        ("12h", "timing unverified"),
+                        ("8h",  "timing unverified")]:
         print(f"\n\n{'='*112}")
         print(f"ENTRY AT T-{cp}  ({cp_note})")
         print("="*112); print(HDR); print("  " + "-"*108)

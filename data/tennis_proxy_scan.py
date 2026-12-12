@@ -19,28 +19,19 @@ PROXY caveat identical to football: Avg-entry overstates vs real exchange prices
 Positive here => worth downloading Betfair tennis data to validate. Flat => skip.
 """
 
-import glob
-import os
 import numpy as np
 import pandas as pd
 
-BASE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data/tennis")
 COMMISSION = 0.02
 THRESHOLD  = 1.02
 
 
 def load_all():
-    rows = []
-    for f in sorted(glob.glob(os.path.join(BASE, "*.xlsx"))):
-        tour = "ATP" if os.path.basename(f).startswith("atp") else "WTA"
-        try:
-            df = pd.read_excel(f)
-        except Exception:
-            continue
-        df["tour"] = tour
-        rows.append(df)
-    all_df = pd.concat(rows, ignore_index=True)
-    return all_df
+    if __package__:
+        from .tennis_match_and_backtest import load_pinnacle
+    else:
+        from tennis_match_and_backtest import load_pinnacle
+    return load_pinnacle()
 
 
 def to_f(v):
@@ -65,6 +56,8 @@ def scan(df, lay_side):
         if any(x <= 1.0 for x in [psw, psl, avw, avl, bw, bl]): continue
 
         # favourite = lower Pinnacle odds. W won the match.
+        if psw == psl:
+            continue
         w_is_fav = psw < psl
         if lay_side == "fav":
             ps, ref, entry = (psw, bw, avw) if w_is_fav else (psl, bl, avl)
@@ -101,7 +94,7 @@ def fmt(res):
 if __name__ == "__main__":
     df = load_all()
     print(f"Loaded {len(df)} tennis matches ({df['tour'].value_counts().to_dict()})")
-    print(f"Date range via files: 2019-2025 | Series tiers: {sorted(df['Series'].dropna().unique())}")
+    print(f"Years present: {sorted(pd.to_datetime(df['date']).dt.year.dropna().astype(int).unique().tolist())}")
 
     print(f"\nTENNIS PROXY SCAN — flat £10 lay | PS/B365 > {THRESHOLD} | Avg entry | 2% comm")
     print("Reconstructed favourite/underdog by Pinnacle odds (no result leak)")
@@ -118,7 +111,8 @@ if __name__ == "__main__":
     # By tour × tier
     for tour in ["ATP", "WTA"]:
         sub = df[df["tour"] == tour]
-        for tier in sorted(sub["Series"].dropna().unique()):
-            seg = sub[sub["Series"] == tier]
+        column = "Series" if tour == "ATP" else "Tier"
+        for tier in sorted(sub[column].dropna().unique(), key=str):
+            seg = sub[sub[column] == tier]
             print(f"  {tour+' / '+str(tier):<28} {fmt(scan(seg,'fav')):>18} {fmt(scan(seg,'dog')):>18}")
         print()

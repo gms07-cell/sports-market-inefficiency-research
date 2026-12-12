@@ -2,7 +2,7 @@
 Tennis paper-trading pass — live Pinnacle (Odds API) × live Betfair (delayed key).
 =================================================================================
 For each live Betfair tennis Match Odds market, find the matching Pinnacle prices,
-identify the underdog, and if the validated signal fires (lay dog, odds 2.0-3.0,
+identify the underdog, and if the signal fires (lay dog, odds 2.0-3.0,
 ps_dog/lay > threshold, Kelly>0), LOG the intended fill. Places no orders.
 
 Run:  python3 live/tennis_paper.py            # one live pass
@@ -22,7 +22,7 @@ LOG_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__
                         "results", "tennis_paper_log.csv")
 BANK = 2000.0
 STAKE_CAP = 200.0
-TENNIS_THRESHOLD = 1.02   # the 6-year validated config (thr 1.02, dog 2.0-3.0, T-8h)
+TENNIS_THRESHOLD = 1.02   # fixed research scenario (thr 1.02, dog 2.0-3.0, T-8h)
 
 
 def run_pass(bank: float = BANK, threshold: float = TENNIS_THRESHOLD,
@@ -93,7 +93,9 @@ def run_pass(bank: float = BANK, threshold: float = TENNIS_THRESHOLD,
                 return pm.p1_odds if tennis_keys_match(runner_key, pm.p1_key) else pm.p2_odds
             price1, price2 = pin_price(k1), pin_price(k2)
             # underdog = higher Pinnacle price
-            if price1 >= price2:
+            if price1 == price2:
+                continue
+            if price1 > price2:
                 dog_rr, fav_rr, dog_ps, fav_ps = rr1, rr2, price1, price2
             else:
                 dog_rr, fav_rr, dog_ps, fav_ps = rr2, rr1, price2, price1

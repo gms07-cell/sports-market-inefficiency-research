@@ -57,8 +57,8 @@ def parse_file(path):
             if md:
                 if md.get("marketType") != "MATCH_ODDS":
                     return None
-                if md.get("eventTypeId") not in (None, "2"):  # 2 = tennis
-                    pass
+                if str(md.get("eventTypeId", "2")) != "2":
+                    return None
                 rs = md.get("runners", [])
                 # singles only: exactly 2 runners, names without "/"
                 if len(rs) != 2:
@@ -69,7 +69,7 @@ def parse_file(path):
                 if start_ms is None and md.get("marketTime"):
                     start_ms = pd.Timestamp(md["marketTime"]).timestamp() * 1000
                     cp_ms = [start_ms - h * 3600e3 for h in CHECKPOINTS]
-                if md.get("inPlay") or md.get("status") == "SUSPENDED":
+                if md.get("inPlay") or md.get("status") == "CLOSED":
                     in_play = True
 
             if cp_ms is not None:
@@ -91,11 +91,7 @@ def parse_file(path):
 
     if start_ms is None or runners is None or first_ltp_pt is None or not last_ltp:
         return None
-    while cp_ms is not None and not all(cp_done):
-        for i in range(len(cp_ms)):
-            if not cp_done[i]:
-                cp_prices[CP_KEYS[i]] = dict(last_ltp)
-                cp_done[i] = True
+    # A truncated stream cannot establish prices at later checkpoints.
 
     close = dict(last_ltp)
     r0, r1 = runners[0], runners[1]
@@ -135,6 +131,8 @@ if __name__ == "__main__":
             if r:
                 results.append(r)
 
+    if not results:
+        raise SystemExit("No markets parsed. Check your input directories.")
     df = pd.DataFrame(results)
     ko = pd.to_datetime(df["kickoff_ms"], unit="ms", utc=True)
     df["kickoff"] = ko

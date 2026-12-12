@@ -8,6 +8,7 @@ Reports for the defensible configuration (lay underdog, moderate odds):
   plus per-tour and per-month consistency.
 """
 
+import argparse
 import os
 import numpy as np
 import pandas as pd
@@ -32,6 +33,8 @@ def bets_for(mdf, cp, threshold, odds_lo, odds_hi):
         if np.isnan(psw) or np.isnan(psl):
             continue
         # favourite = lower Pinnacle odds; underdog = higher. Winner slot = 'W'.
+        if psw == psl:
+            continue
         w_is_fav = psw < psl
         dog_is_winner = not w_is_fav                 # did the underdog win the match?
         ps   = psl if w_is_fav else psw              # underdog's Pinnacle price
@@ -43,9 +46,9 @@ def bets_for(mdf, cp, threshold, odds_lo, odds_hi):
         if ps / entry <= threshold: continue
         p = (1/ps) / ((1/ps) + (1/ps_o))             # de-vigged prob underdog wins
         if (1-p) - (p*(entry-1))/(1-COMMISSION) <= 0: continue
-        rows.append({"date": pd.to_datetime(r["date"]), "tour": r["tour"],
+        rows.append({"date": pd.to_datetime(r["date"]), "tour": r["tour"], "kickoff": r.get("kickoff"),
                      "odds": entry, "p": p, "won_lay": (not dog_is_winner)})
-    return pd.DataFrame(rows)
+    return pd.DataFrame(rows, columns=["date", "tour", "kickoff", "odds", "p", "won_lay"])
 
 
 def flat_stats(b):
@@ -58,31 +61,27 @@ def flat_stats(b):
             "odds": b["odds"].mean(), "sh": per_bet_sh, "ann_sh": ann_sh}
 
 
-def kelly_bank(b):
-    b = b.sort_values("date")
-    bank = START_BANK
-    banks = []
-    for _, r in b.iterrows():
-        p, L = r["p"], r["odds"]
-        fkl = (1-p) - (p*(L-1))/(1-COMMISSION)
-        if fkl <= 0:
-            banks.append(bank); continue
-        liab = KELLY * fkl * bank
-        stake = liab/(L-1)
-        if stake < MIN_STAKE:
-            banks.append(bank); continue
-        pnl = stake*(1-COMMISSION) if r["won_lay"] else -stake*(L-1)
-        bank += pnl
-        banks.append(bank)
-    banks = np.array(banks)
-    peak = np.maximum.accumulate(banks)
-    mdd = ((banks-peak)/peak).min() if len(banks) else 0
-    return {"final": bank, "profit": bank-START_BANK, "mdd": mdd}
+def kelly_bank(b, delay):
+    if __package__:
+        from .portfolio_bank import kelly_bank as simulate
+    else:
+        from portfolio_bank import kelly_bank as simulate
+    events = []
+    for r in b.itertuples():
+        fkl = (1-r.p) - r.p*(r.odds-1)/(1-COMMISSION)
+        events.append(dict(kickoff=r.kickoff, hours_before=8, L=r.odds, fkl=fkl, won=r.won_lay))
+    return simulate(events, settlement_hours=delay, start=START_BANK, fraction=KELLY,
+                    commission=COMMISSION, minimum=MIN_STAKE)
 
 
 if __name__ == "__main__":
     mdf = pd.read_csv(os.path.join(BASE, "data/tennis/tennis_matched.csv"), low_memory=False)
-    CP = "8h"          # lookahead-free, good coverage (markets open ~8h before)
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--settlement-hours", type=float, required=True)
+    delay = parser.parse_args().settlement_hours
+    print(f"Assumed settlement {delay:g} hours after scheduled start")
+    mdf = mdf[pd.to_datetime(mdf["date"]).dt.year == 2024]
+    CP = "8h"
     THR = 1.02
 
     print(f"TENNIS 2024 — LAY UNDERDOG | entry T-{CP} | threshold {THR} | 2% comm")
@@ -100,22 +99,24 @@ if __name__ == "__main__":
         s = flat_stats(b)
         if s is None:
             print(f"  {lbls[bk]:<15} insufficient"); continue
-        k = kelly_bank(b)
+        k = kelly_bank(b, delay)
         print(f"  {lbls[bk]:<15} {s['n']:>5} {s['yield']*100:>+6.1f}% {s['win']*100:>5.0f}% "
               f"{s['odds']:>8.2f} {s['sh']:>10.3f} {s['ann_sh']:>10.2f} "
               f"£{k['final']:>9,.0f} {k['mdd']*100:>+6.1f}%")
-    print("  * = primary deployable band (moderate odds, FLB-excluded)")
+    print("  * = exploratory band (moderate odds, FLB-excluded)")
 
     # Per-tour for the primary band
     print(f"\n  Primary band (dog 2.0-5.0) by tour:")
     print(f"  {'Tour':<8} {'Bets':>5} {'Yield':>7} {'Win%':>6} {'AnnSharpe':>10} {'KellyFinal':>11}")
     print("  " + "-"*52)
     b_all = bets_for(mdf, CP, THR, 2.0, 5.0)
+    if b_all.empty:
+        raise SystemExit("No qualifying 2024 observations")
     for tour in ["ATP", "WTA"]:
         bt = b_all[b_all["tour"] == tour]
         s = flat_stats(bt)
         if s is None: continue
-        k = kelly_bank(bt)
+        k = kelly_bank(bt, delay)
         print(f"  {tour:<8} {s['n']:>5} {s['yield']*100:>+6.1f}% {s['win']*100:>5.0f}% "
               f"{s['ann_sh']:>10.2f} £{k['final']:>9,.0f}")
 

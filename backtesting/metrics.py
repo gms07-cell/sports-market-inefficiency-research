@@ -37,7 +37,7 @@ def max_drawdown(cumulative_pnl: np.ndarray) -> float:
     Prepends 0 so drawdowns from flat start are captured correctly.
     Returns a negative fraction (e.g. -0.12 = 12% drawdown).
     """
-    if len(cumulative_pnl) < 2:
+    if len(cumulative_pnl) == 0:
         return 0.0
     series = np.concatenate([[0.0], cumulative_pnl])
     starting_bank = 1000.0   # normalise against a £1000 bank (backtest uses £10 stakes)

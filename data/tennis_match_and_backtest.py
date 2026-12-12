@@ -1,29 +1,27 @@
 """
-Tennis: match Betfair timeline to tennis-data, then honest backtest.
+Tennis: match Betfair timeline to tennis-data, then explore price differences.
 ===================================================================
 Match key: match date + both players' (surname + first initial).
   tennis-data:  "Karatsev A."  -> surname 'karatsev', initial 'a'
   Betfair name: "Aslan Karatsev" -> surname 'karatsev', initial 'a'
 
-Honest backtest (real timestamped Betfair, 2024):
-  - reconstruct favourite/underdog by Pinnacle odds (no result leak)
-  - focus on MODERATE-ODDS lay (underdog odds 2-3) where the proxy said edge is
-    defensible (not favourite-longshot-bias), but report all buckets
-  - signal PS_side / ltp_side(cp) > threshold, entry ltp_side(cp), flat £10, 2% comm
-  - checkpoints T-24h / T-12h / T-8h; T-12h/8h lookahead-free
+The checkpoint price is a last trade. Availability of the bookmaker quote
+at the same time needs separate verification.
 """
 
 import os
 import glob
 import re
 import unicodedata
+import warnings
+import zipfile
 import numpy as np
 import pandas as pd
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TL_CSV = os.path.join(BASE, "data/tennis/tennis_betfair_timeline.csv")
 COMMISSION = 0.02
-# tennis markets open ~8h before start (median), so the liquid/lookahead-free
+# tennis markets open ~8h before start (median), so the comparison
 # window is later than football — include the closer checkpoints.
 CP_KEYS = ["12h", "8h", "4h", "2h", "1h"]
 
@@ -42,7 +40,7 @@ def td_key(name):
     if not m:
         return None
     surname = re.sub(r"[^a-z ]", "", m.group(1)).strip()
-    return (surname, m.group(2))
+    return (surname, m.group(2)) if surname else None
 
 
 def bf_key(name):
@@ -73,19 +71,21 @@ def load_pinnacle():
     rows = []
     for f in sorted(glob.glob(os.path.join(BASE, "data/tennis/*.xlsx"))):
         tour = "ATP" if os.path.basename(f).startswith("atp") else "WTA"
-        try:
-            df = pd.read_excel(f)
-        except Exception:
+        if not zipfile.is_zipfile(f):
+            warnings.warn(f"Skipping invalid workbook {os.path.basename(f)}", stacklevel=2)
             continue
+        df = pd.read_excel(f)
         df["tour"] = tour
         rows.append(df)
+    if not rows:
+        raise ValueError("No readable tennis workbooks")
     p = pd.concat(rows, ignore_index=True)
     p["date"] = pd.to_datetime(p["Date"], errors="coerce").dt.date
     return p
 
 
 def build_matched():
-    tl = pd.read_csv(TL_CSV, low_memory=False)
+    tl = pd.read_csv(TL_CSV, dtype={"market_id": str}, low_memory=False)
     tl["ko_date"] = pd.to_datetime(tl["kickoff"], utc=True, errors="coerce").dt.date
     # index Betfair markets by date
     from collections import defaultdict
@@ -129,7 +129,7 @@ def build_matched():
                "PSW": pr.get("PSW"), "PSL": pr.get("PSL"),
                "Tournament": pr.get("Tournament"),
                "Series": pr.get("Series") if pr["tour"] == "ATP" else pr.get("Tier"),
-               "market_id": c["market_id"]}
+               "kickoff": c["kickoff"], "market_id": c["market_id"]}
         for cp in CP_KEYS:
             rec[f"win_{cp}"] = c[f"{win_pref}_{cp}"]
             rec[f"los_{cp}"] = c[f"{los_pref}_{cp}"]
@@ -148,7 +148,7 @@ def backtest(mdf, cp, threshold, odds_lo, odds_hi, lay="dog"):
     for _, r in mdf.iterrows():
         psw, psl = to_f(r["PSW"]), to_f(r["PSL"])
         win_px, los_px = to_f(r[f"win_{cp}"]), to_f(r[f"los_{cp}"])
-        if any(np.isnan(x) for x in [psw, psl, win_px, los_px]): continue
+        if psw == psl or not np.isfinite([psw, psl, win_px, los_px]).all(): continue
         if any(x <= 1.0 for x in [psw, psl, win_px, los_px]): continue
         w_is_fav = psw < psl
         # choose side to lay
@@ -175,16 +175,18 @@ def backtest(mdf, cp, threshold, odds_lo, odds_hi, lay="dog"):
 
 if __name__ == "__main__":
     mdf, n_pin = build_matched()
-    print(f"Pinnacle matches (2019-2025): {n_pin}")
-    print(f"Matched to Betfair 2024 timeline: {len(mdf)}")
+    print(f"Pinnacle matches: {n_pin}")
+    print(f"Matched to Betfair timeline: {len(mdf)}")
     if len(mdf):
         print(f"  by tour: {mdf['tour'].value_counts().to_dict()}")
         print(f"  date range: {mdf['date'].min()} → {mdf['date'].max()}")
 
+    if mdf.empty:
+        raise SystemExit("No matches found. Leaving existing output unchanged.")
     mdf.to_csv(os.path.join(BASE, "data/tennis/tennis_matched.csv"), index=False)
 
-    print(f"\nHONEST BACKTEST — real timestamped Betfair 2024 | flat £10 | 2% comm")
-    print("Lay UNDERDOG, by odds bucket & checkpoint (T-12h/8h lookahead-free)")
+    print(f"\nBetfair last-trade sensitivity | flat £10 | 2% comm")
+    print("Lay UNDERDOG, by odds bucket & checkpoint (check Pinnacle availability separately)")
     print("=" * 92)
     buckets = [(1.5, 2.0), (2.0, 3.0), (3.0, 5.0), (5.0, 100)]
     for thr in [1.02, 1.03]:
