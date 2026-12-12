@@ -1,4 +1,7 @@
 # Pinnacle vs B365 Strategy — Full Technical Write-Up
+
+> This is my original proxy-price study. I later found timing problems in the comparisons. See the [current research notes](README.md) before using these figures.
+
 **Date:** July 2026  
 **Purpose:** Independent review document — all methodology, calibration, results and known biases stated explicitly
 

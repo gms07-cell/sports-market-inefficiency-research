@@ -1,63 +1,38 @@
-# Research scripts index
+# Research notes
 
-This folder is a research log, not a library — each script was written to
-answer a specific question during development, in roughly the order below.
-Scripts marked **(final)** feed the numbers quoted in the top-level README;
-the rest are the validation and dead-end work that got there, kept for
-transparency rather than deleted.
+I keep the scripts for individual experiments here so I can trace a result back to its inputs. For a quick introduction, start with the [offline demo](../README.md#run-a-small-example). The historical scripts need extra data.
 
-Raw data (Betfair `.bz2` market files, large derived CSVs) is gitignored —
-see the top-level README's *Data sources* section for how to regenerate it.
+## Building the inputs
 
-## 1. Data acquisition
+I used football results and bookmaker odds from [Football-Data](https://www.football-data.co.uk/), tennis results from [Tennis-Data](https://www.tennis-data.co.uk/) and market streams from [Betfair Historical Data](https://historicdata.betfair.com/). Raw exchange files and the large intermediate CSVs are excluded from Git.
 
-| Script | Purpose |
-|---|---|
-| `bf_historic_downloader.py` | Automates Betfair's Historical Data API (login, list, download) — replaces manual browser downloads |
-| `ingestion.py` | Downloads results + closing bookmaker odds from football-data.co.uk |
-| `betfair_download.py`, `bf_api_probe.py`, `bf_list_data.py`, `bf_probe2.py`, `bf_probe3.py`, `bf_probe4.py` | Early, exploratory probes of the Betfair API before `bf_historic_downloader.py` consolidated the working approach |
+For football, [ingestion.py](ingestion.py) handles the season files in `data/cache/`. [The fixture matcher](matching/fixture_matcher.py) joins the fixtures to the parsed Betfair markets. I check ambiguous names and unmatched fixtures before using the output. [basic_time_parse.py](basic_time_parse.py) then reads the original streams to get last-traded prices before kick-off.
 
-## 2. Parsing raw market data
+For tennis, [tennis_parse.py](tennis_parse.py) builds a timeline for each singles market. Check the source directories at the top of the script against your local folders. [tennis_match_and_backtest.py](tennis_match_and_backtest.py) matches both players by name and date, allowing a day's difference. Name matching can be ambiguous. The included workbooks have gaps, including ATP 2025. A failed download had saved an HTML error page under that filename.
 
-| Script | Purpose |
-|---|---|
-| `betfair_bsp_parser.py` | Parses football Match Odds `.bz2` streams into open/close prices |
-| `basic_time_parse.py` | Re-parses with real per-message timestamps into hours-before-kickoff checkpoints — the fix for the lookahead-bias issue described in the top-level README |
-| `tennis_parse.py` | Same, for tennis Match Odds markets (2-way) |
-| `ou_parser.py` | Parses Over/Under 2.5 markets, joined via Betfair `eventId` |
-| `pro_depth_analysis.py`, `tennis_pro_depth.py` | Parse Betfair PRO-tier (order-book depth) samples — used only to estimate realistic liquidity, not for signal backtesting |
+Rebuild the tennis matches if you have an older CSV without the scheduled start time. The portfolio uses that field to work out when capital is tied up.
 
-## 3. Fixture matching
+## Which script answers which question?
 
-| Script | Purpose |
-|---|---|
-| `matching/fixture_matcher.py` | Reconciles football-data.co.uk fixtures to Betfair markets (team-name normalisation + fuzzy matching) |
-| `matching/audit.py` | Coverage/quality checks on the matching output |
-| `tennis_match_and_backtest.py` | Same reconciliation for tennis (surname-based matching against Pinnacle) |
+| Question | Script |
+| --- | --- |
+| Which odds range does the earlier tennis sample choose? | [tennis_walkforward.py](tennis_walkforward.py) |
+| How does a fixed range of 2.0 to 3.0 behave? | [tennis_wf_stats.py](tennis_wf_stats.py) |
+| What changes if I allow a worse football entry price? | [honest_backtest.py](honest_backtest.py) |
+| How sensitive is the portfolio to settlement timing? | [portfolio_full_stats.py](portfolio_full_stats.py) |
+| Did the goals market move after match odds changed? | [correlated_market_lag_test.py](correlated_market_lag_test.py) |
 
-## 4. Strategy validation — Pinnacle vs Betfair **(final)**
+## Running the historical comparison
 
-| Script | Purpose |
-|---|---|
-| `honest_backtest.py` | **(final)** Football walk-forward backtest on real timestamped prices |
-| `tennis_wf_stats.py` | **(final)** Tennis walk-forward backtest on real timestamped prices |
-| `edge_decay_analysis.py` | Measures how the edge decays from market-open to kickoff — informed the entry-window choice used live |
-| `eu_league_validate.py`, `newleague_honest_scan.py`, `newleague_threshold_sweep.py`, `newleague_walkforward.py`, `multi_league_scan.py` | League-by-league expansion and threshold-sensitivity testing |
-| `combined_portfolio.py`, `portfolio_full_stats.py` | **(final)** Combines football + tennis into the single portfolio quoted in the top-level README |
-| `bsp_backtest.py`, `spread_analysis.py`, `stress_test.py` | Execution-cost robustness checks (spread, commission, staking) |
-| `tennis_by_tournament.py`, `tennis_proxy_scan.py`, `tennis_stats.py`, `tennis_walkforward.py` | Tennis-specific breakdowns (by tournament tier, proxy-vs-real-price comparison) |
+From the repository root, the combined report reads `data/matching/football_to_betfair_matches.csv`, `data/basic_ltp_timeline.csv`, the football season cache and `data/tennis/tennis_matched.csv`.
 
-## 5. Strategy validation — DrawFade **(final)**
+```sh
+python data/tennis_walkforward.py
+python data/tennis_wf_stats.py
+python data/portfolio_full_stats.py
+python data/portfolio_full_stats.py --settlement-hours 4
+```
 
-| Script | Purpose |
-|---|---|
-| `drawfade_honest_backtest.py` | **(final)** Re-validates the existing DrawFade model on real Betfair prices |
-| `drawfade_all_leagues.py` | **(final)** Tests DrawFade across all 14 available leagues — the source of the "one league only" finding in the top-level README |
+The first portfolio command reports flat stakes. The second adds a scenario in which every position settles four hours after the scheduled start. I use that as a sensitivity check. The actual delay varies by match. Simultaneous positions share the available balance, and drawdown starts from the initial bank.
 
-## 6. Rejected hypotheses (kept as evidence of process)
-
-| Script | Purpose | Result |
-|---|---|---|
-| `clv_honest_backtest.py` | Poisson goals-model pricing strategy | Rejected — negative Sharpe across 14 leagues |
-| `correlated_market_lag_test.py` | Match Odds → Over/Under lag hypothesis | Rejected — no lag detected |
-| `hr_steam_test.py` | Horse-racing price-momentum hypothesis | Rejected — no edge found |
+The [dated outputs](../results/) predate the latest changes to parsing, selection and accounting. I haven't rerun them on the full exchange history. The [early strategy write-up](../PINNACLE_STRATEGY_WRITEUP.md) used bookmaker averages as a stand-in for exchange prices.

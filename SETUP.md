@@ -1,5 +1,8 @@
 # Setup Guide
 
+> These notes cover the older standalone runner. For the offline research demo, start with the [current README](README.md#run-a-small-example). The historical estimates below are exploratory.
+
+
 ## Step 1 — Create a Free Betfair Account + API Credentials
 
 1. Go to [betfair.com](https://www.betfair.com) and register a free account.

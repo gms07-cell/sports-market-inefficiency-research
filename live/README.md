@@ -1,53 +1,25 @@
-# Live Pinnacle-vs-Betfair Paper Pipeline
+# Following a price through a match day
 
-Paper-trading implementation of the lay strategy validated in `data/` and
-`results/`. Logs *intended* fills — places no real money — so we can compare
-live signal-vs-fill reality against the backtest before risking capital.
+The first version of the backtest gave me one price per match. I wanted to know what would happen if I checked again a few hours later. By then the reference price might have moved, or there might be less money available at the exchange price.
 
-## Status
+## Try the mock feed
 
-| Component | State |
-|-----------|-------|
-| `signal.py` — de-vig, lay-Kelly, threshold | ✅ done, 11/11 tests (`tests/test_signal.py`) |
-| `pipeline.py` — three-pass loop, top-up ladder | ✅ done, 4/4 tests (`tests/test_pipeline.py`) |
-| `run_paper.py --demo` — end-to-end mock run | ✅ works, no keys needed |
-| Betfair book provider | ✅ wired to existing `execution/betfair_client.py` (needs `betfairlightweight` + keys) |
-| Pinnacle feed (`TheOddsApiFeed`) | ⚠️ wired, needs `THE_ODDS_API_KEY` + field-mapping confirmation |
-| Live fixture discovery (Betfair catalogue → division tag) | ⛔ remaining wiring step |
+From the repository root, after [installing the dependencies](../README.md#run-a-small-example), run
 
-## Design rules (enforced in code + tests)
-
-1. **Anchor to CURRENT Pinnacle**, never a frozen opener — a frozen anchor turns
-   real news into fake buy signals (`test_news_move_does_not_manufacture_signal`).
-2. **Price-dependent top-up** — each pass only adds the liability the *current*
-   edge justifies, minus what's already filled. Never chase at worse prices
-   (`test_no_topup_when_target_met`).
-3. **Take the book** — fills capped by real size sitting on the lay side; no
-   passive resting offers in thin markets (`test_capped_by_available_liquidity`).
-
-## Parameters (from research)
-
-- Threshold **1.03** (best out-of-sample; filters Pinnacle's ~4% noise band)
-- **¹⁄₃ Kelly**, 2% commission, £2 min stake
-- Three passes: **T−24h / T−12h / T−6h** (edge decays after T−12h; liquidity
-  peaks ~T−6h — see `results/2026-07-09_edge_decay_report.txt`)
-- Lay outcomes: SP2→A, T1→A, I2→H, E2→D, E3→A
-
-## Run
-
-```bash
-python3 live/run_paper.py --demo --cap 200      # mock, no keys
-python3 tests/test_signal.py                    # signal unit tests
-python3 tests/test_pipeline.py                  # pipeline e2e tests
+```sh
+python live/run_paper.py --demo --cap 200
+python -m pytest -q tests/test_signal.py tests/test_pipeline.py tests/test_settlement.py
 ```
 
-## To go live (your inputs needed)
+The demo checks the same five fixtures 24, 12 and 6 hours before their scheduled starts. Look at one fixture across the three passes in `results/paper_log.csv`. Each run starts fresh and appends its own rows.
 
-1. **Betfair App Key** — confirm status (may already exist from historical purchase),
-   set `BETFAIR_USERNAME/PASSWORD/APP_KEY`, `pip install betfairlightweight`.
-2. **Pinnacle feed** — subscribe to a source (The Odds API includes Pinnacle);
-   set `THE_ODDS_API_KEY`; confirm the five `SPORT_KEYS` against their catalogue.
-3. Then the last code step is live fixture discovery (Betfair `listMarketCatalogue`
-   → tag division), after which `run_paper.py --pass T-24h` runs the real loop.
+A lay position wins if the chosen outcome doesn't happen. At decimal odds of 3.0, a £10 stake puts £20 at risk. That's the liability. If the next pass calls for £25 of total liability, the model has £5 left to add. It also checks the size available at the quoted price.
 
-Target: paper-live for the 2026-27 opening weekends (EFL early Aug, T1/SP2/I2 mid-Aug).
+## Following the code
+
+* [signal.py](signal.py) converts the bookmaker prices into probabilities and calculates the target exposure.
+* [pipeline.py](pipeline.py) remembers previous passes. The mock book treats an intended trade as filled immediately. It can't tell us whether the quote would still be there when an order arrived.
+* [football_paper.py](football_paper.py) and [tennis_paper.py](tennis_paper.py) use separate fixture feeds and entry windows. The demo is an earlier three-pass experiment with its own settings.
+* [settlement.py](settlement.py) checks reported outcomes and calculates paper profit or loss. Its tests use a fake book.
+
+The mock run needs no credentials and sends no orders. Connecting to an external price feed is a separate step. A recorded paper fill only tells me what the model intended to do.
